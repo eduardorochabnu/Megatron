@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<meta name="theme-color" content="#1A1A1A"/>
+<title>Megatron Guincho – Socorro Automotivo 24h em Blumenau</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: { brand:'#E8212A', dark:'#1A1A1A', mid:'#2D2D2D', steel:'#3C3C3C', ash:'#B0B0B0' },
+      fontFamily: { display:['Bebas Neue','sans-serif'], body:['Barlow','sans-serif'] }
+    }
+  }
+}
+</script>
+<style>
+/* ── Reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:#1A1A1A;color:#fff;overflow-x:hidden;-webkit-text-size-adjust:100%;}
+img,svg{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#1A1A1A;}
+::-webkit-scrollbar-thumb{background:#E8212A;border-radius:2px;}
+
+/* ── Navbar ── */
+#navbar{transition:background .35s ease,border-color .35s ease;}
+#navbar.scrolled{background:rgba(26,26,26,.96)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);}
+
+/* ── Mobile Menu ── */
+#mobile-menu{display:none;position:fixed;inset:0;z-index:200;background:#111;flex-direction:column;align-items:center;justify-content:center;gap:2rem;}
+#mobile-menu.open{display:flex;}
+
+/* ── Buttons ── */
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:#E8212A;color:#fff;font-family:'Bebas Neue',sans-serif;
+  letter-spacing:.08em;font-size:1rem;padding:13px 26px;
+  border-radius:3px;border:2px solid #E8212A;cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:transform .18s ease,box-shadow .18s ease;
+  box-shadow:0 4px 20px rgba(232,33,42,.35);
+  white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-100%);transition:transform .4s ease;}
+@media(hover:hover){.btn-primary:hover::after{transform:translateX(100%)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,33,42,.5);}}
+.btn-primary:active{transform:scale(.97);}
+
+.btn-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:transparent;color:#fff;font-family:'Bebas Neue',sans-serif;
+  letter-spacing:.08em;font-size:1rem;padding:12px 26px;
+  border-radius:3px;border:2px solid rgba(255,255,255,.28);cursor:pointer;
+  transition:all .2s ease;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+@media(hover:hover){.btn-outline:hover{border-color:#E8212A;color:#E8212A;background:rgba(232,33,42,.07);}}
+.btn-outline:active{transform:scale(.97);}
+.btn-block{width:100%;}
+
+/* ── Ticker ── */
+.ticker-wrap{overflow:hidden;background:#E8212A;}
+.ticker-inner{display:flex;width:max-content;animation:tick 22s linear infinite;will-change:transform;}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── Labels & dividers ── */
+.section-label{display:inline-block;font-family:'Bebas Neue',sans-serif;letter-spacing:.22em;font-size:.8rem;color:#E8212A;border-left:3px solid #E8212A;padding-left:9px;margin-bottom:10px;}
+.red-divider{width:44px;height:3px;background:#E8212A;margin:14px 0;}
+
+/* ── Cards ── */
+.service-card{background:#2D2D2D;border:1px solid #3C3C3C;border-radius:5px;padding:26px 22px;transition:border-color .3s,box-shadow .3s,transform .3s;position:relative;overflow:hidden;}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;height:3px;width:0;background:#E8212A;transition:width .35s ease;}
+@media(hover:hover){.service-card:hover::after{width:100%}.service-card:hover{transform:translateY(-5px);border-color:rgba(232,33,42,.35);box-shadow:0 14px 36px rgba(0,0,0,.35);}}
+
+.icon-wrap{width:50px;height:50px;border-radius:50%;background:rgba(232,33,42,.12);border:1px solid rgba(232,33,42,.28);display:flex;align-items:center;justify-content:center;margin-bottom:16px;flex-shrink:0;transition:background .3s,transform .3s;}
+@media(hover:hover){.service-card:hover .icon-wrap{background:rgba(232,33,42,.22);transform:scale(1.08);}}
+
+.testimonial-card{background:#2D2D2D;border:1px solid #3C3C3C;border-radius:5px;padding:24px;transition:border-color .3s,box-shadow .3s;}
+@media(hover:hover){.testimonial-card:hover{border-color:rgba(232,33,42,.3);box-shadow:0 8px 28px rgba(0,0,0,.3);}}
+
+.price-card{background:#2D2D2D;border:1px solid #3C3C3C;border-radius:5px;padding:28px 24px;transition:box-shadow .3s,transform .3s;position:relative;}
+.price-card.featured{border:2px solid #E8212A;background:linear-gradient(145deg,#2D2D2D,#333);}
+@media(hover:hover){.price-card:hover{box-shadow:0 12px 36px rgba(0,0,0,.38);transform:translateY(-4px);}}
+
+/* ── Float CTA ── */
+.float-cta{position:fixed;bottom:18px;right:14px;z-index:150;border-radius:50px!important;padding:13px 18px!important;font-size:.9rem!important;animation:pulse-glow 2.2s ease-in-out infinite;}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 0 0 rgba(232,33,42,.55);}50%{box-shadow:0 0 0 10px rgba(232,33,42,0);}}
+
+/* ── Hero deco ── */
+.hero-glow{position:absolute;top:50%;right:0;width:min(480px,70vw);height:min(480px,70vw);background:radial-gradient(circle,rgba(232,33,42,.13) 0%,transparent 70%);transform:translateY(-50%);pointer-events:none;}
+.hero-stripe{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(-52deg,transparent,transparent 38px,rgba(255,255,255,.012) 38px,rgba(255,255,255,.012) 39px);}
+
+/* ── Stats ── */
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;line-height:1;color:#E8212A;}
+
+/* ── Stars ── */
+.stars{color:#F59E0B;letter-spacing:1px;}
+
+/* ── Reveal ── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- FLOATING CTA -->
+<a href="tel:+554799176-2721" class="float-cta btn-primary" aria-label="Ligar agora">📞 Ligar Agora</a>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 sm:px-8 lg:px-12 py-3" style="background:rgba(26,26,26,0);">
+  <a href="#" class="flex items-center gap-2 flex-shrink-0" aria-label="Megatron Guincho">
+    <div style="width:36px;height:36px;background:#E8212A;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <span style="font-size:1rem;line-height:1;">⚙️</span>
+    </div>
+    <div>
+      <div class="font-display text-white tracking-wider leading-none" style="font-size:clamp(1rem,4vw,1.35rem);">MEGATRON</div>
+      <div class="font-display text-brand tracking-widest leading-none" style="font-size:clamp(.55rem,1.8vw,.7rem);">GUINCHO</div>
+    </div>
+  </a>
+  <div class="hidden md:flex items-center gap-5 lg:gap-7">
+    <a href="#sobre"       class="text-ash text-sm font-semibold tracking-wider uppercase hover:text-brand transition-colors">Sobre</a>
+    <a href="#servicos"    class="text-ash text-sm font-semibold tracking-wider uppercase hover:text-brand transition-colors">Serviços</a>
+    <a href="#depoimentos" class="text-ash text-sm font-semibold tracking-wider uppercase hover:text-brand transition-colors">Depoimentos</a>
+    <a href="#precos"      class="text-ash text-sm font-semibold tracking-wider uppercase hover:text-brand transition-colors">Preços</a>
+    <a href="tel:+554799176-2721" class="btn-primary" style="padding:9px 18px;font-size:.85rem;">📞 (47) 99176-2721</a>
+  </div>
+  <button id="menu-toggle" class="md:hidden text-white p-2 -mr-1" aria-label="Abrir menu" aria-expanded="false">
+    <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- Mobile overlay menu -->
+<div id="mobile-menu" role="dialog" aria-modal="true">
+  <button id="menu-close" class="absolute top-5 right-5 text-ash text-3xl leading-none p-2" aria-label="Fechar">✕</button>
+  <a href="#sobre"        class="font-display text-white text-3xl tracking-widest hover:text-brand transition-colors" onclick="closeMobileMenu()">SOBRE</a>
+  <a href="#servicos"     class="font-display text-white text-3xl tracking-widest hover:text-brand transition-colors" onclick="closeMobileMenu()">SERVIÇOS</a>
+  <a href="#depoimentos"  class="font-display text-white text-3xl tracking-widest hover:text-brand transition-colors" onclick="closeMobileMenu()">DEPOIMENTOS</a>
+  <a href="#precos"       class="font-display text-white text-3xl tracking-widest hover:text-brand transition-colors" onclick="closeMobileMenu()">PREÇOS</a>
+  <a href="tel:+554799176-2721" class="btn-primary mt-4">📞 LIGAR AGORA</a>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap py-2" style="margin-top:58px;">
+  <div class="ticker-inner">
+    <span class="px-5 font-display tracking-widest text-xs sm:text-sm text-white" style="white-space:nowrap;">⚡ SOCORRO 24 HORAS &nbsp;•&nbsp; ATENDIMENTO RÁPIDO &nbsp;•&nbsp; BLUMENAU E REGIÃO &nbsp;•&nbsp; FROTA PROFISSIONAL &nbsp;•&nbsp; PREÇO JUSTO &nbsp;•&nbsp; </span>
+    <span class="px-5 font-display tracking-widest text-xs sm:text-sm text-white" style="white-space:nowrap;">⚡ SOCORRO 24 HORAS &nbsp;•&nbsp; ATENDIMENTO RÁPIDO &nbsp;•&nbsp; BLUMENAU E REGIÃO &nbsp;•&nbsp; FROTA PROFISSIONAL &nbsp;•&nbsp; PREÇO JUSTO &nbsp;•&nbsp; </span>
+    <span class="px-5 font-display tracking-widest text-xs sm:text-sm text-white" style="white-space:nowrap;">⚡ SOCORRO 24 HORAS &nbsp;•&nbsp; ATENDIMENTO RÁPIDO &nbsp;•&nbsp; BLUMENAU E REGIÃO &nbsp;•&nbsp; FROTA PROFISSIONAL &nbsp;•&nbsp; PREÇO JUSTO &nbsp;•&nbsp; </span>
+    <span class="px-5 font-display tracking-widest text-xs sm:text-sm text-white" style="white-space:nowrap;">⚡ SOCORRO 24 HORAS &nbsp;•&nbsp; ATENDIMENTO RÁPIDO &nbsp;•&nbsp; BLUMENAU E REGIÃO &nbsp;•&nbsp; FROTA PROFISSIONAL &nbsp;•&nbsp; PREÇO JUSTO &nbsp;•&nbsp; </span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section style="background:linear-gradient(135deg,#1A1A1A 0%,#2D2D2D 55%,#1A1A1A 100%);position:relative;overflow:hidden;padding:clamp(48px,8vw,80px) 20px clamp(60px,10vw,90px);">
+  <div class="hero-stripe"></div>
+  <div class="hero-glow"></div>
+  <div style="position:absolute;bottom:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,#E8212A 40%,#E8212A 60%,transparent);"></div>
+
+  <div class="max-w-6xl mx-auto relative" style="z-index:1;">
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+
+      <!-- Copy -->
+      <div>
+        <div class="section-label">Serviço de Confiança desde 2015</div>
+        <h1 class="font-display text-white leading-none mb-5" style="font-size:clamp(2.6rem,10vw,5.5rem);line-height:.93;">
+          SEU CARRO<br/><span style="color:#E8212A;">PAROU?</span><br/><span style="color:#B0B0B0;">A GENTE</span><br/>RESOLVE.
+        </h1>
+        <p class="text-ash mb-6 leading-relaxed" style="font-size:clamp(.9rem,2.4vw,1.05rem);max-width:460px;">
+          Socorro automotivo profissional em Blumenau e região. Respondemos em <strong class="text-white">menos de 30 minutos</strong>, 24h por dia, 7 dias por semana. Porque imprevistos não esperam.
+        </p>
+        <!-- CTAs – stacked on mobile, side-by-side on sm+ -->
+        <div class="flex flex-col sm:flex-row gap-3 mb-8">
+          <a href="https://wa.me/5547991762721?text=Preciso%20de%20socorro%20automotivo!" target="_blank" rel="noopener" class="btn-primary btn-block sm:w-auto">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Chamar no WhatsApp
+          </a>
+          <a href="tel:+554799176-2721" class="btn-outline btn-block sm:w-auto">📞 (47) 99176-2721</a>
+        </div>
+        <!-- Stats -->
+        <div class="flex gap-5 sm:gap-8 flex-wrap items-center">
+          <div><div class="stat-num">9+</div><div class="text-ash text-xs uppercase tracking-wider font-semibold mt-1">Anos de Exp.</div></div>
+          <div style="width:1px;height:36px;background:#3C3C3C;"></div>
+          <div><div class="stat-num">3K+</div><div class="text-ash text-xs uppercase tracking-wider font-semibold mt-1">Atendimentos</div></div>
+          <div style="width:1px;height:36px;background:#3C3C3C;"></div>
+          <div><div class="stat-num">24h</div><div class="text-ash text-xs uppercase tracking-wider font-semibold mt-1">Disponível</div></div>
+        </div>
+      </div>
+
+      <!-- Info card – hidden on tiny screens -->
+      <div class="hidden sm:block">
+        <div style="background:linear-gradient(145deg,#2D2D2D,#222);border:1px solid #3C3C3C;border-radius:6px;padding:clamp(22px,4vw,34px);position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;right:0;width:130px;height:130px;background:radial-gradient(circle at top right,rgba(232,33,42,.1),transparent);pointer-events:none;"></div>
+          <div class="font-display text-brand mb-1" style="font-size:clamp(1.8rem,6vw,2.8rem);line-height:1;">EDSON</div>
+          <div class="font-display text-white tracking-wider mb-5" style="font-size:clamp(.9rem,3vw,1.4rem);">MEGATRON GUINCHO</div>
+          <div class="flex flex-col gap-3 text-ash" style="font-size:.88rem;">
+            <div class="flex items-start gap-3"><span style="color:#E8212A;flex-shrink:0;margin-top:2px;">📍</span><span>Rua Kurt Jacobs, 251<br/>Bairro Salto Weissbach – Blumenau/SC</span></div>
+            <div class="flex items-center gap-3"><span style="color:#E8212A;flex-shrink:0;">📞</span><a href="tel:+554799176-2721" class="text-white font-bold hover:text-brand transition-colors" style="font-size:1rem;letter-spacing:.04em;">(47) 99176-2721</a></div>
+            <div class="flex items-center gap-3"><span style="color:#E8212A;flex-shrink:0;">📱</span><a href="tel:+554799928-0303" class="text-white font-semibold hover:text-brand transition-colors">(47) 99928-0303</a></div>
+          </div>
+          <div style="border-top:1px solid #3C3C3C;margin-top:18px;padding-top:18px;display:flex;align-items:center;gap:10px;">
+            <span class="font-display text-white tracking-widest" style="background:#E8212A;padding:4px 12px;border-radius:2px;font-size:1rem;">24h</span>
+            <span class="text-ash text-sm">Atendimento ininterrupto</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" style="padding:clamp(48px,7vw,80px) 20px;">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+
+      <div class="reveal grid grid-cols-2 gap-3 order-2 lg:order-1">
+        <div style="background:#2D2D2D;border:1px solid #3C3C3C;border-radius:5px;padding:clamp(18px,4vw,26px);text-align:center;">
+          <div class="stat-num">30</div><div class="text-ash text-xs uppercase tracking-wider mt-1">Min. Resposta</div>
+        </div>
+        <div style="background:#E8212A;border-radius:5px;padding:clamp(18px,4vw,26px);text-align:center;">
+          <div class="font-display text-white" style="font-size:2.6rem;line-height:1;">100%</div><div class="text-white text-xs uppercase tracking-wider mt-1 opacity-80">Satisfação</div>
+        </div>
+        <div style="background:#E8212A;border-radius:5px;padding:clamp(18px,4vw,26px);text-align:center;">
+          <div class="font-display text-white" style="font-size:2.6rem;line-height:1;">SC</div><div class="text-white text-xs uppercase tracking-wider mt-1 opacity-80">Toda a região</div>
+        </div>
+        <div style="background:#2D2D2D;border:1px solid #3C3C3C;border-radius:5px;padding:clamp(18px,4vw,26px);text-align:center;">
+          <div class="stat-num">24/7</div><div class="text-ash text-xs uppercase tracking-wider mt-1">Disponível</div>
+        </div>
+      </div>
+
+      <div class="reveal order-1 lg:order-2">
+        <div class="section-label">Nossa História</div>
+        <h2 class="font-display text-white leading-none mb-3" style="font-size:clamp(2rem,7vw,3.8rem);">
+          QUEM SOMOS<br/><span style="color:#E8212A;">E O QUE FAZEMOS</span>
+        </h2>
+        <div class="red-divider"></div>
+        <p class="text-ash leading-relaxed mb-4" style="font-size:clamp(.88rem,2.2vw,1rem);">
+          A <strong class="text-white">Megatron Guincho</strong> nasceu de um compromisso simples: estar lá quando o motorista mais precisa. Com mais de 9 anos em Blumenau e no Vale do Itajaí, construímos reputação sólida de agilidade, honestidade e cuidado real.
+        </p>
+        <p class="text-ash leading-relaxed mb-6" style="font-size:clamp(.88rem,2.2vw,1rem);">
+          Nosso fundador Edson investiu em <strong class="text-white">equipamentos profissionais e frota moderna</strong> para agir rápido, sem danificar seu veículo.
+        </p>
+        <div class="flex flex-col gap-2.5">
+          <div class="flex items-center gap-3 text-ash" style="font-size:.9rem;"><span style="color:#E8212A;flex-shrink:0;">✓</span> Operador com mais de 9 anos de experiência</div>
+          <div class="flex items-center gap-3 text-ash" style="font-size:.9rem;"><span style="color:#E8212A;flex-shrink:0;">✓</span> Veículos leves, pesados e motos atendidos</div>
+          <div class="flex items-center gap-3 text-ash" style="font-size:.9rem;"><span style="color:#E8212A;flex-shrink:0;">✓</span> Atendemos seguradoras, frotas e particulares</div>
+          <div class="flex items-center gap-3 text-ash" style="font-size:.9rem;"><span style="color:#E8212A;flex-shrink:0;">✓</span> Comunicação clara do início ao fim do serviço</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" style="background:linear-gradient(180deg,#1A1A1A,#222 50%,#1A1A1A);padding:clamp(48px,7vw,80px) 20px;">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-10 reveal">
+      <div class="section-label">O Que Oferecemos</div>
+      <h2 class="font-display text-white leading-none mt-1" style="font-size:clamp(2rem,7vw,3.8rem);">NOSSOS <span style="color:#E8212A;">SERVIÇOS</span></h2>
+      <div class="red-divider mx-auto"></div>
+      <p class="text-ash mt-3 max-w-lg mx-auto" style="font-size:clamp(.88rem,2.2vw,1rem);">Solução completa para qualquer emergência — do guincho à assistência no local.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="service-card reveal"><div class="icon-wrap"><span style="font-size:1.4rem;">🚛</span></div><h3 class="font-display text-white mb-2" style="font-size:1.25rem;">GUINCHO FLATBED</h3><p class="text-ash text-sm leading-relaxed">Plataforma para transporte seguro sem contato com o asfalto. Ideal para carros baixos, rebaixados e de luxo.</p></div>
+      <div class="service-card reveal" style="transition-delay:.08s;"><div class="icon-wrap"><span style="font-size:1.4rem;">🔋</span></div><h3 class="font-display text-white mb-2" style="font-size:1.25rem;">CARGA NA BATERIA</h3><p class="text-ash text-sm leading-relaxed">Bateria descarregada? Damos a partida ou substituímos no local com peças garantidas.</p></div>
+      <div class="service-card reveal" style="transition-delay:.16s;"><div class="icon-wrap"><span style="font-size:1.4rem;">⛽</span></div><h3 class="font-display text-white mb-2" style="font-size:1.25rem;">PANE SECA</h3><p class="text-ash text-sm leading-relaxed">Sem combustível? Levamos abastecimento emergencial até você sem precisar abandonar o veículo.</p></div>
+      <div class="service-card reveal" style="transition-delay:.24s;"><div class="icon-wrap"><span style="font-size:1.4rem;">🔧</span></div><h3 class="font-display text-white mb-2" style="font-size:1.25rem;">SOCORRO MECÂNICO</h3><p class="text-ash text-sm leading-relaxed">Pane mecânica simples resolvida no local com as ferramentas certas para emergências.</p></div>
+      <div class="service-card reveal" style="transition-delay:.32s;"><div class="icon-wrap"><span style="font-size:1.4rem;">🏍️</span></div><h3 class="font-display text-white mb-2" style="font-size:1.25rem;">TRANSPORTE DE MOTOS</h3><p class="text-ash text-sm leading-relaxed">Equipamentos específicos para motocicletas chegarem ao destino sem arranhões ou danos.</p></div>
+      <div class="service-card reveal" style="transition-delay:.40s;"><div class="icon-wrap"><span style="font-size:1.4rem;">🛡️</span></div><h3 class="font-display text-white mb-2" style="font-size:1.25rem;">CONVÊNIO SEGURADORAS</h3><p class="text-ash text-sm leading-relaxed">Atendemos as principais seguradoras. Cuide da segurança, a gente cuida da burocracia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos" style="padding:clamp(48px,7vw,80px) 20px;">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-10 reveal">
+      <div class="section-label">Quem já usou recomenda</div>
+      <h2 class="font-display text-white leading-none mt-1" style="font-size:clamp(2rem,7vw,3.8rem);">O QUE FALAM<br/><span style="color:#E8212A;">SOBRE NÓS</span></h2>
+      <div class="red-divider mx-auto"></div>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="testimonial-card reveal">
+        <div class="stars mb-3" style="font-size:1rem;">★★★★★</div>
+        <p class="text-white text-sm leading-relaxed mb-5 italic">"Meu carro quebrou na BR-470 às 2h da manhã. Em 25 minutos o Edson já estava lá. Profissional, tranquilo e muito cuidadoso. Recomendo!"</p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;border-radius:50%;background:#E8212A;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#fff;flex-shrink:0;">C</div>
+          <div><div class="text-white font-semibold text-sm">Carlos A.</div><div class="text-ash text-xs uppercase tracking-wider">Blumenau – SC</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.12s;">
+        <div class="stars mb-3" style="font-size:1rem;">★★★★★</div>
+        <p class="text-white text-sm leading-relaxed mb-5 italic">"Precisei do guincho numa chuva forte em Indaial. Rápidos, educados e preço justo. Já salvei o número nos favoritos!"</p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;border-radius:50%;background:#E8212A;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#fff;flex-shrink:0;">M</div>
+          <div><div class="text-white font-semibold text-sm">Mariana S.</div><div class="text-ash text-xs uppercase tracking-wider">Indaial – SC</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal sm:col-span-2 lg:col-span-1" style="transition-delay:.24s;">
+        <div class="stars mb-3" style="font-size:1rem;">★★★★★</div>
+        <p class="text-white text-sm leading-relaxed mb-5 italic">"Uso a Megatron para a frota há 3 anos. Atendimento impecável, nota fiscal, convênio com seguradoras. Parceiro de total confiança."</p>
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;border-radius:50%;background:#E8212A;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#fff;flex-shrink:0;">R</div>
+          <div><div class="text-white font-semibold text-sm">Ricardo F.</div><div class="text-ash text-xs uppercase tracking-wider">Gaspar – SC</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section id="precos" style="background:linear-gradient(180deg,#1A1A1A,#222);padding:clamp(48px,7vw,80px) 20px;">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-10 reveal">
+      <div class="section-label">Transparência Total</div>
+      <h2 class="font-display text-white leading-none mt-1" style="font-size:clamp(2rem,7vw,3.8rem);">PLANOS E <span style="color:#E8212A;">PREÇOS</span></h2>
+      <div class="red-divider mx-auto"></div>
+      <p class="text-ash mt-3 max-w-lg mx-auto" style="font-size:clamp(.88rem,2.2vw,1rem);">Sem surpresas. Orçamento fechado antes de qualquer serviço.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="price-card reveal">
+        <div class="text-ash text-xs uppercase tracking-widest font-semibold mb-2">Plano</div>
+        <h3 class="font-display text-white mb-1" style="font-size:1.7rem;">BÁSICO</h3>
+        <div class="red-divider mb-3"></div>
+        <div class="font-display text-brand mb-1" style="font-size:.85rem;letter-spacing:.1em;">A PARTIR DE</div>
+        <div class="font-display text-white mb-4" style="font-size:2.2rem;">R$ 120</div>
+        <div class="flex flex-col gap-2 mb-5 text-ash text-sm">
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Guincho local (até 20 km)</div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Socorro mecânico simples</div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Partida de bateria</div>
+          <div class="flex items-center gap-2 opacity-40"><span style="flex-shrink:0;">—</span> Transporte de moto</div>
+          <div class="flex items-center gap-2 opacity-40"><span style="flex-shrink:0;">—</span> Cobertura noturna prioritária</div>
+        </div>
+        <a href="https://wa.me/5547991762721?text=Quero%20orçamento%20Plano%20Básico" target="_blank" rel="noopener" class="btn-outline btn-block">Solicitar Orçamento</a>
+      </div>
+
+      <div class="price-card featured reveal" style="transition-delay:.1s;overflow:visible;">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#E8212A;padding:3px 16px;border-radius:2px;white-space:nowrap;">
+          <span class="font-display text-white tracking-widest" style="font-size:.75rem;">MAIS POPULAR</span>
+        </div>
+        <div class="font-display text-brand text-xs uppercase tracking-widest mb-2 mt-3">Plano</div>
+        <h3 class="font-display text-white mb-1" style="font-size:1.7rem;">COMPLETO</h3>
+        <div class="red-divider mb-3"></div>
+        <div class="font-display text-brand mb-1" style="font-size:.85rem;letter-spacing:.1em;">A PARTIR DE</div>
+        <div class="font-display text-white mb-4" style="font-size:2.2rem;">R$ 220</div>
+        <div class="flex flex-col gap-2 mb-5 text-ash text-sm">
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Guincho até 60 km</div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Pane seca + abastecimento</div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Transporte de moto</div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Socorro mecânico completo</div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Atendimento prioritário 24h</div>
+        </div>
+        <a href="https://wa.me/5547991762721?text=Quero%20orçamento%20Plano%20Completo" target="_blank" rel="noopener" class="btn-primary btn-block">Quero Este Plano</a>
+      </div>
+
+      <div class="price-card reveal sm:col-span-2 lg:col-span-1" style="transition-delay:.2s;">
+        <div class="text-ash text-xs uppercase tracking-widest font-semibold mb-2">Plano</div>
+        <h3 class="font-display text-white mb-1" style="font-size:1.7rem;">FROTA / EMPRESA</h3>
+        <div class="red-divider mb-3"></div>
+        <div class="font-display text-brand mb-1" style="font-size:1.8rem;line-height:1;">CUSTOMIZADO</div>
+        <div class="text-ash text-sm mb-4">Contrato mensal com desconto</div>
+        <div class="flex flex-col gap-2 mb-5 text-ash text-sm">
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Cobertura ilimitada</div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Emissão de nota fiscal</div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Gestor dedicado de conta</div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Relatório mensal</div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">✓</span> Integração com seguradoras</div>
+        </div>
+        <a href="https://wa.me/5547991762721?text=Quero%20contrato%20para%20frota" target="_blank" rel="noopener" class="btn-outline btn-block">Falar com Consultor</a>
+      </div>
+
+    </div>
+    <p class="text-center text-ash mt-7 reveal" style="font-size:.78rem;">* Valores variam conforme distância, tipo de veículo e horário. Orçamento confirmado antes do serviço.</p>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section style="background:linear-gradient(135deg,#E8212A,#c01822);padding:clamp(48px,7vw,72px) 20px;">
+  <div class="max-w-3xl mx-auto text-center reveal">
+    <h2 class="font-display text-white leading-none mb-4" style="font-size:clamp(1.9rem,7vw,3.8rem);">PAROU? LIGA PRA GENTE.<br/>A GENTE VEM.</h2>
+    <p class="text-white opacity-90 mb-7" style="font-size:clamp(.88rem,2.2vw,1.05rem);">Não importa a hora, o dia ou o lugar — a Megatron está pronta para te socorrer em minutos.</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="https://wa.me/5547991762721?text=Preciso%20de%20socorro%20automotivo!" target="_blank" rel="noopener" class="btn-primary btn-block sm:w-auto" style="background:#fff;color:#E8212A;border-color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.2);">
+        <svg width="18" height="18" fill="#E8212A" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Agora
+      </a>
+      <a href="tel:+554799176-2721" class="btn-outline btn-block sm:w-auto" style="border-color:rgba(255,255,255,.5);color:#fff;">📞 (47) 99176-2721</a>
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer style="background:#111;border-top:1px solid #252525;padding:44px 20px 80px;">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mb-7">
+      <div class="sm:col-span-2 lg:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div style="width:34px;height:34px;background:#E8212A;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span style="font-size:.95rem;">⚙️</span>
+          </div>
+          <div>
+            <div class="font-display text-white text-lg tracking-wider leading-none">MEGATRON</div>
+            <div class="font-display text-brand tracking-widest leading-none" style="font-size:.65rem;">GUINCHO</div>
+          </div>
+        </div>
+        <p class="text-ash text-sm leading-relaxed">Socorro automotivo profissional em Blumenau e todo o Vale do Itajaí.</p>
+      </div>
+      <div>
+        <div class="font-display text-white text-lg tracking-wider mb-3">CONTATO</div>
+        <div class="flex flex-col gap-2.5 text-ash text-sm">
+          <div class="flex items-start gap-2"><span style="color:#E8212A;flex-shrink:0;margin-top:1px;">📍</span><span>Rua Kurt Jacobs, 251 – Bairro Salto Weissbach, Blumenau/SC</span></div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">📞</span><a href="tel:+554799176-2721" class="hover:text-brand transition-colors">(47) 99176-2721</a></div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">📱</span><a href="tel:+554799928-0303" class="hover:text-brand transition-colors">(47) 99928-0303</a></div>
+          <div class="flex items-center gap-2"><span style="color:#E8212A;flex-shrink:0;">🕐</span><span>Atendimento 24h / 7 dias</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="font-display text-white text-lg tracking-wider mb-3">NAVEGAÇÃO</div>
+        <div class="flex flex-col gap-2 text-ash text-sm">
+          <a href="#sobre"        class="hover:text-brand transition-colors">Sobre a Empresa</a>
+          <a href="#servicos"     class="hover:text-brand transition-colors">Nossos Serviços</a>
+          <a href="#depoimentos"  class="hover:text-brand transition-colors">Depoimentos</a>
+          <a href="#precos"       class="hover:text-brand transition-colors">Tabela de Preços</a>
+          <a href="https://wa.me/5547991762721" target="_blank" rel="noopener" class="hover:text-brand transition-colors">WhatsApp Direto</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid #252525;padding-top:18px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;">
+      <p class="text-ash" style="font-size:.72rem;">© 2024 Megatron Guincho. Todos os direitos reservados.</p>
+      <p class="text-ash" style="font-size:.72rem;">Blumenau – SC</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* Navbar */
+  var nav = document.getElementById('navbar');
+  window.addEventListener('scroll',function(){
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  },{passive:true});
+
+  /* Mobile menu */
+  var toggle   = document.getElementById('menu-toggle');
+  var menu     = document.getElementById('mobile-menu');
+  var closeBtn = document.getElementById('menu-close');
+
+  function openMenu(){
+    menu.classList.add('open');
+    document.body.style.overflow='hidden';
+    toggle.setAttribute('aria-expanded','true');
+  }
+  window.closeMobileMenu = function(){
+    menu.classList.remove('open');
+    document.body.style.overflow='';
+    toggle.setAttribute('aria-expanded','false');
+  };
+  toggle.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMobileMenu);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMobileMenu();});
+
+  /* Reveal on scroll */
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:.10,rootMargin:'0px 0px -20px 0px'});
+    items.forEach(function(el){io.observe(el);});
+  } else {
+    items.forEach(function(el){el.classList.add('visible');});
+  }
+})();
+</script>
+</body>
+</html>
